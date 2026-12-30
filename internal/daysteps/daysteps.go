@@ -24,19 +24,21 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	}
 
 	steps, err := strconv.Atoi(parts[0])
-	if err != nil {
-		return err
-	}
-	ds.Steps = steps
-
-	duration, err := time.ParseDuration(parts[1])
-	if err != nil {
-		return err
-	}
-	ds.Duration = duration
-
-	return nil
+if err != nil {
+    return fmt.Errorf("invalid steps format: %w", err)
 }
+if steps < 0 {
+    return errors.New("steps must be non-negative")
+}
+ds.Steps = steps
+
+duration, err := time.ParseDuration(parts[1])
+if err != nil {
+    return fmt.Errorf("invalid duration format: %w", err)
+}
+ds.Duration = duration
+
+return nil
 
 func (ds DaySteps) ActionInfo() (string, error) {
 	distance := spentenergy.Distance(ds.Steps, ds.Height)
