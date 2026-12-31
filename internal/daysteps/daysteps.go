@@ -27,7 +27,7 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	if err != nil {
 		return fmt.Errorf("неверный формат шагов: %w", err)
 	}
-	if steps < 0 {
+	if steps <= 0 {
 		return errors.New("шаги должны быть неотрицательными")
 	}
 	ds.Steps = steps
