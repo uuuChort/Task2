@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"go1fl-sprint5-final/internal/personaldata"
-	"go1fl-sprint5-final/internal/spentenergy"
+	"github.com/Yandex-Practicum/tracker/internal/personaldata"
+	"github.com/Yandex-Practicum/tracker/internal/spentenergy"
 )
 
 type Training struct {
