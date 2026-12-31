@@ -15,9 +15,9 @@ func Info(dataset []string, dp DataParser) {
 		}
 		info, err := dp.ActionInfo()
 		if err != nil {
-			log.Println(err)
+			fmt.Println(err)
 			continue
 		}
-		log.Println(info)
+		fmt.Println(info)
 	}
 }
