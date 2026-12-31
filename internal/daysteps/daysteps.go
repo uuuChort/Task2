@@ -24,21 +24,25 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	}
 
 	steps, err := strconv.Atoi(parts[0])
-if err != nil {
-    return fmt.Errorf("неверный формат шагов: %w", err)
-}
-if steps < 0 {
-    return errors.New("шаги должны быть неотрицательными")
-}
-ds.Steps = steps
+	if err != nil {
+		return fmt.Errorf("неверный формат шагов: %w", err)
+	}
+	if steps < 0 {
+		return errors.New("шаги должны быть неотрицательными")
+	}
+	ds.Steps = steps
 
-duration, err := time.ParseDuration(parts[1])
-if err != nil {
-    return fmt.Errorf("неверный формат длительности: %w, err)
-}
-ds.Duration = duration
+	duration, err := time.ParseDuration(parts[1])
+	if err != nil {
+		return fmt.Errorf("неверный формат длительности: %w", err)
+	}
+	if duration <= 0 {
+		return errors.New("длительность должна быть положительной")
+	}
+	ds.Duration = duration
 
-return nil
+	return nil
+}
 
 func (ds DaySteps) ActionInfo() (string, error) {
 	distance := spentenergy.Distance(ds.Steps, ds.Height)
