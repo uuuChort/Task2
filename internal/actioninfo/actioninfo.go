@@ -1,7 +1,8 @@
 package actioninfo
 
-import "log"
-
+import ("log"
+		"fmt"
+		)
 type DataParser interface {
 	Parse(datastring string) error
 	ActionInfo() (string, error)
