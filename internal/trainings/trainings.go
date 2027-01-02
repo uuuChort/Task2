@@ -24,19 +24,25 @@ func (t *Training) Parse(datastring string) (err error) {
 		return errors.New("неверное количество параметров")
 	}
 
-	steps, err := strconv.Atoi(parts[0])
-	if err != nil {
-		return err
-	}
-	t.Steps = steps
+steps, err := strconv.Atoi(parts[0])
+if err != nil {
+	return err
+}
+if steps <= 0 {
+	return errors.New("шаги должны быть положительными")
+}
+t.Steps = steps
 
-	t.TrainingType = parts[1]
+t.TrainingType = parts[1]
 
-	duration, err := time.ParseDuration(parts[2])
-	if err != nil {
-		return err
-	}
-	t.Duration = duration
+duration, err := time.ParseDuration(parts[2])
+if err != nil {
+	return err
+}
+if duration <= 0 {
+	return errors.New("длительность должна быть положительной")
+}
+t.Duration = duration
 
 	return nil
 }
