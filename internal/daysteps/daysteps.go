@@ -24,22 +24,24 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	}
 
 	steps, err := strconv.Atoi(parts[0])
-	if err != nil {
-		return fmt.Errorf("неверный формат шагов: %w", err)
-	}
-	if steps <= 0 {
-		return errors.New("шаги должны быть неотрицательными")
-	}
-	ds.Steps = steps
+if err != nil {
+	return err
+}
+if steps <= 0 {
+	return errors.New("шаги должны быть положительными")
+}
+t.Steps = steps
 
-	duration, err := time.ParseDuration(parts[1])
-	if err != nil {
-		return fmt.Errorf("неверный формат длительности: %w", err)
-	}
-	if duration <= 0 {
-		return errors.New("длительность должна быть положительной")
-	}
-	ds.Duration = duration
+t.TrainingType = parts[1]
+
+duration, err := time.ParseDuration(parts[2])
+if err != nil {
+	return err
+}
+if duration <= 0 {
+	return errors.New("длительность должна быть положительной")
+}
+t.Duration = duration
 
 	return nil
 }
