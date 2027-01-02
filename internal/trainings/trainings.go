@@ -28,6 +28,9 @@ func (t *Training) Parse(datastring string) (err error) {
 	if err != nil {
 		return err
 	}
+	if steps <= 0 {
+		return errors.New("шаги должны быть положительными")
+	}
 	t.Steps = steps
 
 	t.TrainingType = parts[1]
@@ -35,6 +38,9 @@ func (t *Training) Parse(datastring string) (err error) {
 	duration, err := time.ParseDuration(parts[2])
 	if err != nil {
 		return err
+	}
+	if duration <= 0 {
+		return errors.New("длительность должна быть положительной")
 	}
 	t.Duration = duration
 
